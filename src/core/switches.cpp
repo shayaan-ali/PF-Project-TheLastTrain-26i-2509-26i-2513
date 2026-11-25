@@ -1,6 +1,10 @@
 #include "switches.h"
 #include "util.h"
 #include "physics.h"
+#include <iostream>
+using namespace std;
+
+
 
 
 // Door lock mechanics, lifts, and cabinet verification without structures
@@ -61,13 +65,21 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
 
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                              bool objectives[NUM_OBJECTIVES], int& score){
-                                
+
                                 if(hasItem(inventory,inventoryCount,'*')){
-                                    removeItem(inventory,inventoryCount,'*');
-                                    objectives[7]=true;
+                                    if (objectives[OBJ_FUSE_INSTALLED])
+                                    return false;
+                                    else if (removeItem(inventory,inventoryCount,'*')){
+                                    objectives[OBJ_FUSE_INSTALLED]=true;
                                     applyScoreDelta(score,20);
-                                    return true;
+                                    return true;}
                                 }
                                 return false;
                              }
-bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]);
+bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]){
+   if (objectives[OBJ_CLUE_4] && objectives[OBJ_CLUE_2]&& objectives[OBJ_CLUE_7]){
+    if(stringEquals("427",enteredCode)){
+        return true;
+    }}
+    return false;
+}

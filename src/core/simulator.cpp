@@ -205,7 +205,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
             cout << "Medical Kit used! Energy increased by " << BONUS_OBSERVATION_TOKEN << "." << endl;
             break;
                
- }                     
+ }
 
 
 

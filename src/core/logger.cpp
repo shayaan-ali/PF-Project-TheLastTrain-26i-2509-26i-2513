@@ -87,7 +87,7 @@ void writeGameSummaryReport(const char* filename,
     file << "  Clue 7 Found: " << (objectives[OBJ_CLUE_7] ? "Yes" : "No") << "\n";
     file    << "  Cabinet Unlocked: " << (objectives[OBJ_CABINET_UNLOCKED] ? "Yes" : "No") << "\n";
     file << "  Train Key Collected: " << (objectives[OBJ_TRAIN_KEY] ? "Yes" : "No") << "\n";
-    file << "  Fuse Collected: " << (objectives[OBJ_FUSE_COL        LECTED] ? "Yes" : "No") << "\n";
+    file << "  Fuse Collected: " << (objectives[OBJ_FUSE_COLLECTED] ? "Yes" : "No") << "\n";
     file << "  Fuse Installed: " << (objectives[OBJ_FUSE_INSTALLED] ? "Yes" : "No") << "\n";
     file << "  Lift Pass Collected: " << (objectives[OBJ_LIFT_PASS] ? "Yes" : "No") << "\n";
     file << "  Lift 2 Activated: " << (objectives[OBJ_LIFT2_ACTIVE] ? "Yes" : "No") << "\n";

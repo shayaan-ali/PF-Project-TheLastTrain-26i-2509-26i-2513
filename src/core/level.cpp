@@ -3,8 +3,6 @@
 #include "level.h"
 #include "util.h"
 using namespace std;
-<<<<<<< HEAD
-=======
  
 bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                  char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
@@ -373,4 +371,3 @@ while(front < end)
 }
 
 
->>>>>>> 5665393921b231a9f6deb57a8613e3f6941b8b93
