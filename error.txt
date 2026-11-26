@@ -1,0 +1,51 @@
+=================================================================
+==60916==ERROR: AddressSanitizer: stack-buffer-underflow on address 0x785273bf000a at pc 0x6434f706db9f bp 0x7fff2cb918e0 sp 0x7fff2cb918d0
+WRITE of size 1 at 0x785273bf000a thread T0
+    #0 0x6434f706db9e in loadBuildingMap(char const*, char (*) [3], char (*) [4][5], int (*) [4]) (/home/shayaan/university/projects/pf project/PF-Project-TheLastTrain-26i-2509-26i-2513/test_level+0x4b9e) (BuildId: 5488a0029ff2c2742f9d74731cdc199d2ed58be8)
+    #1 0x6434f706dff5 in main (/home/shayaan/university/projects/pf project/PF-Project-TheLastTrain-26i-2509-26i-2513/test_level+0x4ff5) (BuildId: 5488a0029ff2c2742f9d74731cdc199d2ed58be8)
+    #2 0x7c5275a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x7c5275a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x6434f706d364 in _start (/home/shayaan/university/projects/pf project/PF-Project-TheLastTrain-26i-2509-26i-2513/test_level+0x4364) (BuildId: 5488a0029ff2c2742f9d74731cdc199d2ed58be8)
+
+Address 0x785273bf000a is located in stack of thread T0 at offset 10 in frame
+    #0 0x6434f706dd8e in main (/home/shayaan/university/projects/pf project/PF-Project-TheLastTrain-26i-2509-26i-2513/test_level+0x4d8e) (BuildId: 5488a0029ff2c2742f9d74731cdc199d2ed58be8)
+
+  This frame has 3 object(s):
+    [32, 47) 'horizontalConn' (line 56)
+    [64, 144) 'entityCounts' (line 60)
+    [176, 276) 'roomEntities' (line 58)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-underflow (/home/shayaan/university/projects/pf project/PF-Project-TheLastTrain-26i-2509-26i-2513/test_level+0x4b9e) (BuildId: 5488a0029ff2c2742f9d74731cdc199d2ed58be8) in loadBuildingMap(char const*, char (*) [3], char (*) [4][5], int (*) [4])
+Shadow bytes around the buggy address:
+  0x785273befd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x785273befe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x785273befe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x785273beff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x785273beff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x785273bf0000: f1[f1]f1 f1 00 07 f2 f2 00 00 00 00 00 00 00 00
+  0x785273bf0080: 00 00 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00
+  0x785273bf0100: 00 00 04 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x785273bf0180: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x785273bf0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x785273bf0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==60916==ABORTING
