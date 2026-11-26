@@ -1,164 +1,216 @@
 #include "physics.h"
 #include "util.h"
-#include "config.h"
-#include <iostream>
-using namespace std;
 
-bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
-                         const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                         char& outConnType)
-                         {outConnType = ' ';
-   if (fromF>NUM_FLOORS || fromF<1 || toF>NUM_FLOORS || toF<1 || fromR>ROOMS_PER_FLOOR || fromR<1 || toR>ROOMS_PER_FLOOR || toR<1){
-      return false;
-   }
 
-   if (fromF == toF) {
-      if (fromR == toR - 1){
-         if (horizontalConn[fromF - 1 ][fromR-1] == '#') 
-         {return false;}
-          else {
-            outConnType = horizontalConn[fromF - 1][fromR - 1];
-         }
-      }}
-   
-   if (fromF == toF) {
-      if (fromR == toR + 1){
-      if (horizontalConn[fromF - 1 ][fromR-2] == '#') 
-         {return false;}
-      else 
-      {
-         outConnType = horizontalConn[fromF - 1][fromR - 2];
-      }
-   }}
-   if (fromF== toF-1 && (fromF==1 || fromF==2 ||  fromF==4) && fromR==1 && toR==1){
-      outConnType = 'S';
-   }
-   else if (fromF== toF+1 && (fromF==2 || fromF==3 ||  fromF==5) && fromR==1 && toR==1){
-      outConnType = 'S';
-   }
-   if (fromF== toF-1 && (fromF==1 ) && fromR==toR && (fromR==2 || fromR==3)){
-      outConnType = 'E';
-   }
-   else if (fromF== toF+1 && (fromF==2) && fromR==toR && (fromR==2 || fromR==3)){
-      outConnType = 'E';
-   }
-   
-   if ((toF==2) && (fromF==4 || fromF==5) && (fromR==toR) && (fromR==4)){
-      outConnType = 'E';
-   }
-   else if ((toF==4) && (fromF==2 || fromF==5) && (fromR==toR) && (fromR==4)){
-      outConnType = 'E';
-   }
-   else if ((toF==5) && (fromF==2 || fromF==4)&& (fromR==toR) && (fromR==4)){
-      outConnType = 'E';
-   }
-
-   if (outConnType == 'D' || outConnType == 'W' || outConnType == 'L' || outConnType == 'S' || outConnType == 'E') {
-      return true;
-   }
-   else {
-      return false;
-   }
-}
-
-bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol){
-   for (int i=0; i<inventoryCount;i++){
-      if (inventory[i]==itemSymbol){
-         return true; }
-} return false;}
-
-bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol){
-   if (inventoryCount>=MAX_INVENTORY_CAPACITY){
-      return false;
-   }
-   else{
-      inventory[inventoryCount]=itemSymbol;
-      inventoryCount++;
-      return true;
-   }
-} 
-
-bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol){
-   for (int i=0; i<inventoryCount; i++){
-      if (inventory[i]==itemSymbol){
-         for (int j=i; j<inventoryCount-1; j++){
-            inventory[j]=inventory[j+1];
-         }
-         inventoryCount--;
-         return true;
-      }
-   }
-   return false;
-}
-
-bool canTraverse(int targetFloor, int targetRoom, char connType,
-                 const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
-                 int emergencyTripsLeft, bool lift2Operational){
-         
-                  
-               if (targetFloor>NUM_FLOORS || targetFloor<1 || targetRoom>ROOMS_PER_FLOOR || targetRoom<1){
-                  return false;
-               
-                 }
-               if (connType=='D' || connType=='W'){
-                  return true;
-               }
-               else if (connType=='L'){
-                  if (hasItem(inventory, inventoryCount, ENT_MASTER_KEY)){
-                     return true;
-                  }
-                  else{
-                     return false;
-                  }
-               }
-               else if (connType=='E')
-               {  if (targetFloor==1 && targetRoom==2 ){
-                     return true;
-               }
-                  else if (targetFloor==1 && targetRoom==3 ){
-                     return true;
-               }
-                  else if (targetFloor==2 && targetRoom==2){
-                     return true;
-                  }
-                  else if (targetFloor==2 && targetRoom==3){
-                     return true;
-                  }
-                  else if (targetFloor==2 && targetRoom==4 && lift2Operational && (hasItem(inventory,inventoryCount,'('))){
-                     return true;
-                  }
-                  else if (targetFloor==4 && targetRoom==4 && lift2Operational && (hasItem(inventory,inventoryCount,'('))){
-                     return true;
-                  }
-                  else if (targetFloor==5 && targetRoom==4 && lift2Operational && (hasItem(inventory,inventoryCount,'('))){
-                                         
-                     return true;
-                  }
-                  else if (!lift2Operational && emergencyTripsLeft>0 && (hasItem(inventory,inventoryCount,'$'))&& (targetFloor==2||targetFloor==4||targetFloor==5)&& (targetRoom==4)){
-                  return true;
-                  }
-                  else{
-                     return false;
-                  }
-               }
-return false;}
-
-void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime)
+bool isDirectlyConnected(
+    int fromF,
+    int fromR,
+    int toF,
+    int toR,
+    const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+    char& outConnType)
 {
-    energy += deltaEnergy;
-    time += deltaTime;
+    outConnType = CONN_NONE;
 
-    energy = clampInt(energy, 0, 100);
-    time = clampInt(time, 0, 100);
+    if (fromF < 1 || fromF > NUM_FLOORS ||
+        toF < 1 || toF > NUM_FLOORS ||
+        fromR < 1 || fromR > ROOMS_PER_FLOOR ||
+        toR < 1 || toR > ROOMS_PER_FLOOR)
+    {
+        return false;
+    }
+
+    int floorDifference = fromF - toF;
+    int roomDifference = fromR - toR;
+
+    if (floorDifference == 0 && roomDifference == 1)
+    {
+        outConnType = horizontalConn[fromF - 1][toR - 1];
+        return outConnType != CONN_NONE;
+    }
+
+    if (floorDifference == 0 && roomDifference == -1)
+    {
+        outConnType = horizontalConn[fromF - 1][fromR - 1];
+        return outConnType != CONN_NONE;
+    }
+
+    if (fromR == 2 && toR == 2 &&
+        ((fromF == 1 && toF == 2) ||
+         (fromF == 2 && toF == 1)))
+    {
+        outConnType = '1';
+        return true;
+    }
+
+    if (fromR == 3 && toR == 3 &&
+        ((fromF == 1 && toF == 2) ||
+         (fromF == 2 && toF == 1)))
+    {
+        outConnType = '1';
+        return true;
+    }
+
+    if (fromR == 1 && toR == 1 &&
+        ((fromF == 1 && toF == 2) ||
+         (fromF == 2 && toF == 1) ||
+         (fromF == 2 && toF == 3) ||
+         (fromF == 3 && toF == 2) ||
+         (fromF == 4 && toF == 5) ||
+         (fromF == 5 && toF == 4)))
+    {
+        outConnType = 'S';
+        return true;
+    }
+
+    if (fromR == 4 && toR == 4 &&
+        ((fromF == 2 && toF == 4) ||
+         (fromF == 4 && toF == 2) ||
+         (fromF == 4 && toF == 5) ||
+         (fromF == 5 && toF == 4)))
+    {
+        outConnType = '2';
+        return true;
+    }
+
+    return false;
 }
 
-void applyScoreDelta(int& score, int deltaScore){
-   score+=deltaScore;
-   score=clampInt(score,0,520);
+
+bool canTraverse(
+    int targetFloor,
+    int targetRoom,
+    char connType,
+    const char inventory[MAX_INVENTORY_CAPACITY],
+    int inventoryCount,
+    int emergencyTripsLeft,
+    bool lift2Operational)
+{
+    if (targetFloor < 1 || targetFloor > NUM_FLOORS ||
+        targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
+    {
+        return false;
+    }
+
+    if (connType == CONN_DOOR ||
+        connType == CONN_WINDOW ||
+        connType == '1' ||
+        connType == 'S')
+    {
+        return true;
+    }
+
+    if (connType == CONN_LOCKED_DOOR)
+    {
+        return hasItem(inventory, inventoryCount, ENT_MASTER_KEY);
+    }
+
+    if (connType == '#')
+    {
+        return false;
+    }
+
+    if (connType == '2')
+    {
+        if (lift2Operational)
+        {
+            return true;
+        }
+
+        if (hasItem(inventory, inventoryCount, ENT_EMERGENCY_CARD) &&
+            emergencyTripsLeft > 0)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    return false;
 }
 
-   
 
-            
+void applyResourceDelta(
+    int& energy,
+    int& time,
+    int deltaEnergy,
+    int deltaTime)
+{
+    energy = clampInt(energy + deltaEnergy, 0, MAX_ENERGY);
+    time = clampInt(time + deltaTime, 0, MAX_TIME);
+}
 
-// Movement validation and resource adjustments without structures
+
+void applyScoreDelta(int& score, int deltaScore)
+{
+    score = score + deltaScore;
+
+    if (score < 0)
+    {
+        score = 0;
+    }
+}
+
+
+bool hasItem(
+    const char inventory[MAX_INVENTORY_CAPACITY],
+    int inventoryCount,
+    char itemSymbol)
+{
+    for (int i = 0; i < inventoryCount; i++)
+    {
+        if (inventory[i] == itemSymbol)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+bool addItem(
+    char inventory[MAX_INVENTORY_CAPACITY],
+    int& inventoryCount,
+    char itemSymbol)
+{
+    if (inventoryCount >= MAX_INVENTORY_CAPACITY)
+    {
+        return false;
+    }
+
+    if (hasItem(inventory, inventoryCount, itemSymbol))
+    {
+        return false;
+    }
+
+    inventory[inventoryCount] = itemSymbol;
+    inventoryCount++;
+
+    return true;
+}
+
+
+bool removeItem(
+    char inventory[MAX_INVENTORY_CAPACITY],
+    int& inventoryCount,
+    char itemSymbol)
+{
+    for (int i = 0; i < inventoryCount; i++)
+    {
+        if (inventory[i] == itemSymbol)
+        {
+            for (int j = i; j < inventoryCount - 1; j++)
+            {
+                inventory[j] = inventory[j + 1];
+            }
+
+            inventoryCount--;
+            inventory[inventoryCount] = ENT_NONE;
+
+            return true;
+        }
+    }
+
+    return false;
+}

@@ -1,0 +1,26 @@
+===================================
+             GAME SUMMARY          
+===================================
+Mission Status: FAILED
+Final Score: 50
+Remaining Energy: 50
+Remaining Time: 0
+
+Objectives:
+Objective 1: Completed
+Objective 2: Not Completed
+Objective 3: Not Completed
+Objective 4: Not Completed
+Objective 5: Not Completed
+Objective 6: Not Completed
+Objective 7: Completed
+Objective 8: Completed
+Objective 9: Completed
+Objective 10: Completed
+Objective 11: Not Completed
+Objective 12: Completed
+Objective 13: Completed
+Objective 14: Not Completed
+Objective 15: Not Completed
+Objective 16: Completed
+===================================

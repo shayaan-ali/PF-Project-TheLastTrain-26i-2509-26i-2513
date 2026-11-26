@@ -4,47 +4,99 @@
 #include "viewer_iface.h"
 #include <iostream>
 
-int main() {
-    // Player State Primitives
-    int playerFloor = 1;
-    int playerRoom = 1;
+using namespace std;
+
+int main()
+{
+    int playerFloor;
+    int playerRoom;
+
     int energy = INITIAL_ENERGY;
     int time = INITIAL_TIME;
     int score = INITIAL_SCORE;
-    
+
     char inventory[MAX_INVENTORY_CAPACITY];
+
+    for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++)
+    {
+        inventory[i] = ENT_NONE;
+    }
+
     int inventoryCount = 0;
     int emergencyTripsLeft = 0;
 
-    // Objective State Booleans
     bool objectives[NUM_OBJECTIVES] = { false };
 
-    // Building Connectivity & Entity Parallel Matrices
     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
+
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];
+
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = { 0 };
 
     const char* mapFile = "data/building.txt";
     const char* initStateFile = "data/initial-state.txt";
 
-    if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts)) {
-        std::cerr << "Error: Could not load " << mapFile << "\n";
+    if (!loadBuildingMap(mapFile,
+                         horizontalConn,
+                         roomEntities,
+                         entityCounts))
+    {
+        cout << "Error: Could not load building map." << endl;
         return 1;
     }
 
-    if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
-                          inventory, inventoryCount, objectives, emergencyTripsLeft)) {
-        std::cerr << "Error: Could not load " << initStateFile << "\n";
+    if (!loadInitialState(initStateFile,
+                          playerFloor,
+                          playerRoom,
+                          energy,
+                          time,
+                          score,
+                          inventory,
+                          inventoryCount,
+                          objectives,
+                          emergencyTripsLeft))
+    {
+        cout << "Error: Could not load initial game state." << endl;
         return 1;
     }
 
-    std::cout << "===========================================\n";
-    std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
-    std::cout << "===========================================\n";
+    cout << "========================================" << endl;
+    cout << "             THE LAST TRAIN             " << endl;
+    cout << "========================================" << endl;
 
-    runSimulation(playerFloor, playerRoom, energy, time, score,
-                  inventory, inventoryCount, objectives, emergencyTripsLeft,
-                  horizontalConn, roomEntities, entityCounts);
+    cout << "Choose your starting floor (1-5): ";
+    cin >> playerFloor;
+
+    cout << "Choose your starting room (1-4): ";
+    cin >> playerRoom;
+
+    if (playerFloor < 1 || playerFloor > NUM_FLOORS ||
+        playerRoom < 1 || playerRoom > ROOMS_PER_FLOOR)
+    {
+        cout << "Invalid starting position!" << endl;
+        return 1;
+    }
+
+    cout << endl;
+    cout << "Building map loaded successfully." << endl;
+    cout << "Game initialized successfully!" << endl;
+
+    cout << "Starting position: Floor "
+         << playerFloor << ", Room " << playerRoom << endl;
+
+    runSimulation(playerFloor,
+                  playerRoom,
+                  energy,
+                  time,
+                  score,
+                  inventory,
+                  inventoryCount,
+                  objectives,
+                  emergencyTripsLeft,
+                  horizontalConn,
+                  roomEntities,
+                  entityCounts);
 
     return 0;
 }
+

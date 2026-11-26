@@ -2,47 +2,89 @@
 #include <iostream>
 
 using namespace std;
-int clampInt(int val, int minVal, int maxVal){
-if (val < minVal) 
-return minVal;
-if (val > maxVal) 
-return maxVal;
-return val;
-}
-void trimspace(char* str) {
-int start = 0;
-int end = 0;
-while (str[start] == ' ' || str[start] == '\t'|| str[start] == '\n') {
-start++;
-}
-while (str[start] != '\0 ' && str[start] != '\n' && str[start] != '\t') {
-str[start]=str[end];
-start++;
-end++;
-}
-str[end] = '\0';
-while (end > 0 && (str[end - 1] == ' ' || str[end - 1] == '\t'|| str[end - 1] == '\n')) {
-end--;
-}
-str[end] = '\0';
-}
- 
 
-bool stringEquals(const char* a, const char* b){
-for (int i = 0; a[i] != '\0' && b[i] != '\0'; i++) {
-if (a[i] != b[i]) {
-return false;
-}}
-return true;
+int clampInt(int val, int minVal, int maxVal)
+{
+    if (val < minVal)
+    {
+        return minVal;
+    }
+
+    if (val > maxVal)
+    {
+        return maxVal;
+    }
+
+    return val;
 }
 
-void printHeader(const char* title) {
-    cout << "--------------------\n";
-    cout << title << "\n";
-    cout << "--------------------\n";
+void trimWhitespace(char* str)
+{
+    int start = 0;
+
+    while (str[start] == ' ' || str[start] == '\t')
+    {
+        start++;
+    }
+
+    int end = start;
+
+    while (str[end] != '\0')
+    {
+        end++;
+    }
+
+    end--;
+
+    while (end >= start &&
+           (str[end] == ' ' || str[end] == '\t' || str[end] == '\r'))
+    {
+        end--;
+    }
+
+    int i = 0;
+
+    while (start <= end)
+    {
+        str[i] = str[start];
+        i++;
+        start++;
+    }
+
+    str[i] = '\0';
 }
 
-void clearScreen() {
+bool stringEquals(const char* a, const char* b)
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0')
+    {
+        if (a[i] != b[i])
+        {
+            return false;
+        }
+
+        i++;
+    }
+
+    if (a[i] == '\0' && b[i] == '\0')
+    {
+        return true;
+    }
+
+    return false;
+}
+
+void printHeader(const char* title)
+{
+    cout << endl;
+    cout << "===================================" << endl;
+    cout << "       " << title << endl;
+    cout << "===================================" << endl;
+}
+
+void clearScreen()
+{
     cout << "\033[2J\033[H";
 }
-
