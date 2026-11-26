@@ -63,15 +63,17 @@ bool isDirectlyConnected(
         return true;
     }
 
-    if (fromR == 4 && toR == 4 &&
-        ((fromF == 2 && toF == 4) ||
-         (fromF == 4 && toF == 2) ||
-         (fromF == 4 && toF == 5) ||
-         (fromF == 5 && toF == 4)))
-    {
-        outConnType = '2';
-        return true;
-    }
+   if (fromR == 4 && toR == 4 &&
+    ((fromF == 2 && toF == 4) ||
+     (fromF == 4 && toF == 2) ||
+     (fromF == 2 && toF == 5) ||
+     (fromF == 5 && toF == 2) ||
+     (fromF == 4 && toF == 5) ||
+     (fromF == 5 && toF == 4)))
+{
+    outConnType = '2';
+    return true;
+}
 
     return false;
 }

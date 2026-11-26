@@ -143,6 +143,49 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
         cout << "This is not an item you can collect directly." << endl;
         return false;
     }
+    if (itemSymbol == ENT_ENERGY_PACK ||
+    itemSymbol == ENT_EMERGENCY_TOOLKIT ||
+    itemSymbol == ENT_OBSERVATION_TOKEN)
+{
+    applyResourceDelta(energy, time,
+                       COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
+
+    if (itemSymbol == ENT_ENERGY_PACK)
+    {
+        energy += BONUS_ENERGY_PACK;
+    }
+    else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+    {
+        energy += BONUS_EMERGENCY_TOOLKIT;
+    }
+    else if (itemSymbol == ENT_OBSERVATION_TOKEN)
+    {
+        time += 15;
+    }
+
+    if (energy > MAX_ENERGY)
+    {
+        energy = MAX_ENERGY;
+    }
+
+    if (time > MAX_TIME)
+    {
+        time = MAX_TIME;
+    }
+
+    for (int i = itemPosition; i < entityCount - 1; i++)
+    {
+        roomEntities[currentFloor - 1][currentRoom - 1][i] =
+            roomEntities[currentFloor - 1][currentRoom - 1][i + 1];
+    }
+
+    entityCount--;
+
+    roomEntities[currentFloor - 1][currentRoom - 1][entityCount] = ENT_NONE;
+
+    cout << "Resource item collected successfully." << endl;
+    return true;
+}
 
     if (!addItem(inventory, inventoryCount, itemSymbol))
     {
@@ -201,35 +244,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
     {
         objectives[OBJ_CAT_CARRIER] = true;
     }
-    else if (itemSymbol == ENT_ENERGY_PACK)
-    {
-        energy += BONUS_ENERGY_PACK;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-    }
-    else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
-    {
-        energy += BONUS_EMERGENCY_TOOLKIT;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-
-
-    }
-    else if (itemSymbol == ENT_OBSERVATION_TOKEN)
-    {
-        energy += BONUS_OBSERVATION_TOKEN;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-    }
+   
 
     cout << "Item collected successfully." << endl;
 
@@ -281,39 +296,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
             return false;
         }
     }
-    else if (itemSymbol == ENT_ENERGY_PACK)
-    {
-        energy += BONUS_ENERGY_PACK;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-
-        removeItem(inventory, inventoryCount, itemSymbol);
-    }
-    else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
-    {
-        energy += BONUS_EMERGENCY_TOOLKIT;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-
-        removeItem(inventory, inventoryCount, itemSymbol);
-    }
-    else if (itemSymbol == ENT_OBSERVATION_TOKEN)
-    {
-        energy += BONUS_OBSERVATION_TOKEN;
-
-        if (energy > MAX_ENERGY)
-        {
-            energy = MAX_ENERGY;
-        }
-
-        removeItem(inventory, inventoryCount, itemSymbol);
-    }
+    
    else if (itemSymbol == ENT_MEDICAL_KIT)
 {
     energy += BONUS_ENERGY_PACK;

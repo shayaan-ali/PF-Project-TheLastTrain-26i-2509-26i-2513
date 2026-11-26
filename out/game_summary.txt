@@ -3,7 +3,7 @@
 ===================================
 Mission Status: FAILED
 Final Score: 50
-Remaining Energy: 50
+Remaining Energy: 5
 Remaining Time: 0
 
 Objectives:

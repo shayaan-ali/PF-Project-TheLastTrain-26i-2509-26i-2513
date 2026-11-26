@@ -117,7 +117,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
     }
 
     cout << endl;
-    cout << "P = Your current position" << endl;
+    
     cout << "========================================" << endl;
 }
 
